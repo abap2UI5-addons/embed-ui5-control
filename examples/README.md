@@ -256,7 +256,7 @@ first card.
 
 ```bash
 git clone --branch standard https://github.com/abap2UI5-addons/embed-ui5-control.git
-cd embed-control/freestyle              # or fiori-elements, fiori-elements-v2, card
+cd embed-ui5-control/freestyle          # or fiori-elements, fiori-elements-v2, card
 npm install
 ```
 
