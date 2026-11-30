@@ -22,8 +22,8 @@ name: ci
 #           that version (job floor reads it, so the leg cannot drift from the
 #           package). The floor leg leaves out what 1.145.0 cannot do: the
 #           Fiori elements examples and the tests tagged @after-<floor> need a
-#           frontend that leaves the URL hash to the host (the release after
-#           it)
+#           frontend that leaves the URL hash to the host (abap2UI5
+#           1.146.0)
 
 on:
   pull_request:
