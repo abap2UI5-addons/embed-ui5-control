@@ -66,7 +66,8 @@ sap.ui.define(
       // Called by sap.ui.integration once the component exists, with the card
       // it runs in.
       onCardReady(card) {
-        // getResolvedParameters since UI5 1.152, getCombinedParameters before
+        // getResolvedParameters since UI5 1.152; before it getCombinedParameters
+        // (since 1.77), which 1.152 deprecates in its favour
         const values = card.getResolvedParameters
           ? card.getResolvedParameters()
           : card.getCombinedParameters();

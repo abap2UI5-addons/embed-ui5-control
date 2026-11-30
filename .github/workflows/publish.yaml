@@ -29,7 +29,7 @@ name: publish
 #
 # (no --provenance - npm generates it only from a supported CI). Then on
 # npmjs.com -> @abap2ui5/embed-control -> Settings -> Trusted Publisher ->
-# GitHub Actions: organisation abap2UI5, this repository, workflow file
+# GitHub Actions: organisation abap2UI5-addons, this repository, workflow file
 # publish.yaml, no environment. A release whose version is on the registry
 # already - the hand-published first one, a re-run - publishes nothing.
 #

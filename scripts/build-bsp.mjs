@@ -34,7 +34,7 @@
 // what someone clones to try them, and its README is examples/README.md.
 // out/rap/ - a system with RAP and OData V2 (SAP S/4HANA 2020 and later):
 //   src/01/          fiori-elements-v2/abap: the RAP service of the Fiori
-//                    elements app for OData V2 and the abap2UI5 app it
+//                    elements app for OData V2 and the two abap2UI5 apps it
 //                    starts, as git has them
 //   src/02/          the BSP Z2UI5_HOST_FE: fiori-elements-v2/webapp without
 //                    its mock service, the control in thirdparty/z2ui5/embed/

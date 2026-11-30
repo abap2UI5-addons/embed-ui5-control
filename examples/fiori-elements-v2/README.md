@@ -110,7 +110,7 @@ ENDMETHOD.
 
 ## The RAP service - `abap/`
 
-The service the app reads, and the abap2UI5 app it starts on a system - in
+The service the app reads, and the two abap2UI5 apps it starts on a system - in
 abapGit's file format:
 
 | Object | |

@@ -4,6 +4,7 @@
 // or `npm run express` in an abap2UI5 checkout), then the example's own
 // `npm run start-local` (ui5 serve with ui5-local.yaml).
 import { spawn } from "node:child_process";
+import { constants } from "node:os";
 import { PORT, startBackend } from "./backend.mjs";
 
 const workspace = process.argv[2] ?? "freestyle";
@@ -36,4 +37,7 @@ const ui5 = spawn(
     shell: process.platform === "win32",
   },
 );
-ui5.on("exit", (code) => process.exit(code ?? 0));
+// a dev server killed by a signal exits as a shell reports it: 128 + signal
+ui5.on("exit", (code, signal) =>
+  process.exit(code ?? 128 + (constants.signals[signal] ?? 0)),
+);

@@ -52,9 +52,10 @@ class, configured per card:
 
 Any class runs, the hello world app included - but a card is small and sits
 on a page with other cards. A class written for it shows a compact view
-without `Shell` and `Page`, and lets the full app open from the header. Until
-abap2UI5 has an embedded mode, a roundtrip raises abap2UI5's busy indicator
-over the whole page; a card app keeps it down on its own events with
+without `Shell` and `Page`, and lets the full app open from the header. Up to
+abap2UI5 1.146.0, a roundtrip raises abap2UI5's busy indicator over the
+whole page (1.147.0 leaves it to the host); a card app keeps it down on its
+own events with
 `s_ctrl = VALUE #( check_no_busy = abap_true )` in `client->_event( )`.
 
 ## Run it

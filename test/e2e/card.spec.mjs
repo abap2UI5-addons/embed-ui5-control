@@ -95,7 +95,7 @@ test("the header navigates to the intent it is given", async ({ page }) => {
 
 // SAP Build Work Zone routes by the URL hash - #Shell-home, the intent of a
 // page - so the cards on it must leave the hash alone: an abap2UI5 whose
-// bundle marks the component embedded does (the release after 1.145.0),
+// bundle marks the component embedded does (1.146.0 and later),
 // 1.145.0 cleared it with the first roundtrip - so the CI leg against that
 // floor leaves this test out (@after-1.145.0).
 test(
@@ -114,7 +114,7 @@ test(
 );
 
 // The app takes the room the card gives it and no more: sap.m.App (the
-// root up to abap2UI5 1.147.0) and sap.m.Shell set height:100% on every
+// root up to abap2UI5 1.146.0) and sap.m.Shell set height:100% on every
 // ancestor up to <html>, unless the control marks its area as their root.
 test("the card keeps the height of its content", async ({ page }) => {
   const box = await card(page, "hello").boundingBox();
