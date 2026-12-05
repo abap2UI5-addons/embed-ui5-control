@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@abap2ui5/node-runtime": "^1.148.0",
-    "@abaplint/cli": "^2.120.99",
+    "@abaplint/cli": "^2.120.125",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.0",
     "@ui5/cli": "^4.0.73",
