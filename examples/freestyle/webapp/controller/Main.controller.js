@@ -19,8 +19,9 @@ sap.ui.define(
       },
 
       onComponentFailed(event) {
+        const reason = event.getParameter("reason");
         MessageToast.show(
-          `abap2UI5 could not start: ${event.getParameter("reason")}`,
+          `abap2UI5 could not start: ${(reason && reason.message) || reason}`,
         );
       },
     });
