@@ -2,7 +2,8 @@ name: ci
 
 # check   - lint, format, the Node tests of the control, the package contents,
 #           the packed package built in an app of its own with UI5 CLI 3 and
-#           4, abaplint over the examples' ABAP, the builds of the examples
+#           4, abaplint and the abap2UI5 linter over the examples' ABAP,
+#           the builds of the examples
 #           (the control has to land in dist/thirdparty/), and that every
 #           example takes the one copy of the control at the root of the
 #           workspace - packages/embed-control, linked by npm
@@ -81,6 +82,12 @@ jobs:
         if: ${{ !cancelled() }}
       # the ABAP of the examples (abaplint.jsonc), against abap2UI5's main
       - run: npm run abaplint
+        if: ${{ !cancelled() }}
+      # the app classes of the examples and the views they build
+      # (abap2ui5lint.jsonc), the render gate in a headless Chromium
+      - run: npx playwright install chromium --with-deps
+        if: ${{ !cancelled() }}
+      - run: npm run check:abap2ui5
         if: ${{ !cancelled() }}
       - run: npm run build
         if: ${{ !cancelled() }}

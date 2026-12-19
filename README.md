@@ -106,6 +106,7 @@ hand. A branch carries the control of the `main` it was built from; its
 | `npm run pack:check` | what `npm publish` would put into the package |
 | `npm run consumer:check` | the packed package, installed into an app of its own and built with UI5 CLI 3 and 4 |
 | `npm run abaplint` | the ABAP of `examples/fiori-elements-v2/abap` against abap2UI5's main (`abaplint.jsonc`) |
+| `npm run check:abap2ui5` | the app classes of the examples and the views they build (`abap2ui5lint.jsonc`, the abap2UI5 linter) |
 | `npm run build` | `ui5 build` of the examples - the control lands in `dist/thirdparty/z2ui5/embed/` |
 | `ABAP2UI5_DIR=../abap2UI5 npm run bsp` | the branches in `out/standard/` and `out/rap/`, built with abap2UI5's BSP tools and checked with its page invariants |
 | `npm run backend` | abap2UI5 in Node on port 3000 (`scripts/backend.mjs`), for the e2e tests or an example started with its own `npm run start-local` |

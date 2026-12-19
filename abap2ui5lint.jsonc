@@ -1,0 +1,39 @@
+{
+  // abap2UI5-linter - checks a whole app class without an SAP system: the ABAP
+  // and the view it produces, together. Here: the app classes of the examples
+  // (examples/*/abap), the backend half the examples embed. abaplint.jsonc
+  // checks the same files for syntax and style; this checks what they build.
+  // https://github.com/abap2UI5/linter
+  "$schema": "./node_modules/@abap2ui5/linter/data/abap2ui5lint.schema.json",
+
+  "paths": ["examples"],
+
+  // Only the ABAP half. The examples' own webapp views embed
+  // z2ui5.embed.Container - the control this repository builds - which the
+  // render gate cannot load from its UI5 runtime; they are covered by the
+  // e2e job in a browser against a live backend.
+  "ignore": ["/webapp/", "/node_modules/"],
+
+  // The oldest release the examples promise to run on - the same floor as the
+  // abap2UI5 core. Raise it only when an example genuinely needs a newer member.
+  "ui5": "1.71",
+  "distribution": "openui5",
+
+  // Required, not merely left on: a default-on gate whose runtime is missing
+  // steps aside and the run stays green.
+  "render": true,
+
+  "failOn": "warning",
+
+  // The opt-in rules of the linter the other addons run (0.13.2): a list
+  // bound to a table seeded past the model's 100-entry size limit, a timer
+  // tick that sets state from a value that differs on every call, a raw view
+  // whose indentation does not follow its tree - and chain-house-layout, the
+  // builder-chain layout of abap2UI5 (`--fix` applies it)
+  "rules": {
+    "bound-aggregation-over-size-limit": "error",
+    "timer-tick-changes-state": "error",
+    "xml-indentation": { "severity": "warning" },
+    "chain-house-layout": { "severity": "warning" }
+  }
+}

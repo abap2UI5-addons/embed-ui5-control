@@ -59,6 +59,7 @@ the generated `z2ui5_cl_ui5f_preload`; its only source is
 | `scripts/build-bsp.mjs` | The branches, built with abap2UI5's tools into `out/standard/` and `out/rap/` |
 | `scripts/backend.mjs`, `scripts/start-local.mjs` | The local setup: `npm run backend` serves abap2UI5 from `@abap2ui5/node-runtime` (a root devDependency) on `localhost:3000`; `npm run start-local[:fe\|:fe-v2\|:card]` at the root starts it - unless port 3000 answers already - and then the example's own `start-local`. Not delivered: an example's README runs the backend as its own folder |
 | `abaplint.jsonc` | abaplint over the examples' ABAP, against abap2UI5's main (`npm run abaplint`) |
+| `abap2ui5lint.jsonc` | the abap2UI5 linter over the examples' app classes and the views they build, render gate included (`npm run check:abap2ui5`); the examples' webapp views are left to e2e - they embed the control of this repository, which the render gate cannot load |
 | `.github/workflows/` | `ci.yaml` (checks, consumer builds, abaplint, the examples' builds, the branch build, e2e against abap2UI5 main and the backend floor - on every pull request, every night, before every delivery and every publish), `deliver.yaml` (on every push to `main`: the same CI, then the branches), `publish.yaml` (npm, on a GitHub release) |
 
 ## The examples take the control of the same commit
@@ -327,6 +328,7 @@ npm test               # the Node tests of the control (test/), no browser, no b
 npm run pack:check     # package contents: ui5.yaml, src/ and CHANGELOG.md (npm adds README, LICENSE)
 npm run consumer:check # the tarball in an app of its own, built with UI5 CLI 3 and 4
 npm run abaplint       # the examples' ABAP, against abap2UI5's main
+npm run check:abap2ui5 # the examples' app classes and their views (abap2UI5 linter)
 npm run build          # ui5 build of the examples - the control lands in dist/thirdparty/
 ABAP2UI5_DIR=../abap2UI5 npm run bsp   # the branches, with abap2UI5's page checks
 npx playwright test    # needs an abap2UI5 backend with ?z2ui5-bundle on :3000 - npm run backend
