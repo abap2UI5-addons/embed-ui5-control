@@ -32,11 +32,14 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,mjs,json,css}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,json,css}\"",
-    "abaplint": "abaplint abaplint.jsonc"
+    "abaplint": "abaplint abaplint.jsonc",
+    "check:abap2ui5": "abap2ui5lint"
   },
   "devDependencies": {
+    "@abap2ui5/linter": "^0.13.2",
+    "@abap2ui5/linter-render": "^0.13.2",
     "@abap2ui5/node-runtime": "^1.152.0",
-    "@abaplint/cli": "^2.120.144",
+    "@abaplint/cli": "^2.120.149",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "@ui5/cli": "^4.0.73",
