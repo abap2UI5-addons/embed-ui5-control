@@ -17,6 +17,9 @@ own, and nothing may be left under "Unreleased".
 - Docs: the examples moved from abap2UI5/samples-embed-control into this
   package's repository (`examples/`, and its branches `standard` and
   `rap`); the README links them there. Nothing in the control changes.
+- Docs: two comments in `Container.js` named only `app`, `endpoint` and
+  `params` as what starts the app anew; `ownsPage` and `ownsHash` do too
+  (since 0.3.0). Nothing in the control changes.
 
 ## 0.3.0
 

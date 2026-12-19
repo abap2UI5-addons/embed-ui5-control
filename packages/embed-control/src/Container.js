@@ -371,8 +371,8 @@ sap.ui.define(
       // running session ends, and the next rendering starts a fresh one -
       // the app from scratch, or one more try after componentFailed. A
       // failed start is not repeated by itself (a backend that is down would
-      // be asked on every rendering), only by a change of app, endpoint or
-      // params, or by this.
+      // be asked on every rendering), only by a change of app, endpoint,
+      // params, ownsPage or ownsHash, or by this.
       restart() {
         this._dropStart();
         return this;
@@ -444,8 +444,9 @@ sap.ui.define(
         // placeholder for it). Nothing starts for an app nobody sees - a
         // backend session for every hidden tab - the rendering that shows
         // the control starts it. An app that runs keeps running while the
-        // control is hidden: only a change of app, endpoint or params,
-        // restart( ) or the end of the control ends its session.
+        // control is hidden: only a change of app, endpoint, params,
+        // ownsPage or ownsHash, restart( ) or the end of the control ends
+        // its session.
         if (!this.getVisible() || !this.getApp()) return;
         if (this.getAggregation("_container") || this._start) return;
         const start = (this._start = { key: this._startKey() });
