@@ -32,7 +32,17 @@ async function openCustomer(page, name) {
   await expect(post(page)).toBeVisible({ timeout: 60_000 });
 }
 
+// UI5 can preload the extension while the list report is starting.
+const resources = new WeakMap();
 test.beforeEach(async ({ page }) => {
+  const requests = [];
+  page.on("request", (r) => {
+    const url = new URL(r.url());
+    if (r.method() === "GET" && /z2ui5/i.test(url.pathname + url.search)) {
+      requests.push(url.pathname + url.search);
+    }
+  });
+  resources.set(page, requests);
   await page.goto("/index.html");
   await expect(page.getByText("Alpine Tools", { exact: true })).toBeVisible({
     timeout: 90_000,
@@ -105,6 +115,8 @@ test("another customer ends the session and starts the app with its key", async 
   await openCustomer(page, "Alpine Tools");
   await section(page).getByRole("textbox").fill("Alice");
 
+  // Both independent sections must have started before navigating away.
+  await expect.poll(() => starts.length).toBe(2);
   await page.goBack();
   await openCustomer(page, "Lakeside Foods");
 
@@ -122,13 +134,7 @@ test("another customer ends the session and starts the app with its key", async 
 test("the frontend comes from the backend, the control from the app", async ({
   page,
 }) => {
-  const requests = [];
-  page.on("request", (r) => {
-    const url = new URL(r.url());
-    if (r.method() === "GET" && /z2ui5/i.test(url.pathname + url.search)) {
-      requests.push(url.pathname + url.search);
-    }
-  });
+  const requests = resources.get(page);
   await openCustomer(page, "Alpine Tools");
 
   expect(requests.sort()).toEqual([
