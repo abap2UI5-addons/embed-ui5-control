@@ -35,7 +35,18 @@ async function openCountry(page, name) {
 // it (?sap-iapp-state--history=...), the entity is what identifies the page
 const entity = (page) => new URL(page.url()).hash.split("/?")[0];
 
+// UI5 can preload the extension while the list report is starting.
+const resources = new WeakMap();
 test.beforeEach(async ({ page }) => {
+  const requests = [];
+  page.on("request", (r) => {
+    const url = new URL(r.url());
+    if (url.pathname.startsWith("/sap/opu/")) return;
+    if (r.method() === "GET" && /z2ui5/i.test(url.pathname + url.search)) {
+      requests.push(url.pathname + url.search);
+    }
+  });
+  resources.set(page, requests);
   await page.goto("/index.html");
   await expect(page.getByText("Austria", { exact: true })).toBeVisible({
     timeout: 90_000,
@@ -119,6 +130,8 @@ test("another country ends the session and starts the app with its fields", asyn
   await openCountry(page, "Austria");
   await section(page).getByRole("textbox").fill("Alice");
 
+  // Both independent sections must have started before navigating away.
+  await expect.poll(() => starts.length).toBe(2);
   await page.goBack();
   await page.getByText("Switzerland", { exact: true }).click();
 
@@ -151,14 +164,7 @@ test("another country ends the session and starts the app with its fields", asyn
 test("the frontend comes from the backend, the control from the app", async ({
   page,
 }) => {
-  const requests = [];
-  page.on("request", (r) => {
-    const url = new URL(r.url());
-    if (url.pathname.startsWith("/sap/opu/")) return;
-    if (r.method() === "GET" && /z2ui5/i.test(url.pathname + url.search)) {
-      requests.push(url.pathname + url.search);
-    }
-  });
+  const requests = resources.get(page);
   await openCountry(page, "Austria");
 
   expect(requests.sort()).toEqual([
