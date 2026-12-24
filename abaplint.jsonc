@@ -1,5 +1,5 @@
 // The ABAP of the examples - the RAP service and the abap2UI5 apps of
-// examples/fiori-elements-v2/abap - checked against abap2UI5's main, the way
+// examples/fiori-elements-v2/abap - checked against the abap2UI5 release, the way
 // a system with abap2UI5 installed would see it (npm run abaplint, ci.yaml
 // job check). abaplint does not activate RAP objects: it parses the CDS
 // sources, and checks the class against the view entity it selects from;
@@ -14,6 +14,7 @@
   "dependencies": [
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
+      "branch": "1.153.0",
       "folder": "/abap2ui5",
       "files": "/src/**/*.*"
     }
