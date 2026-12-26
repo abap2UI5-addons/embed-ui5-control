@@ -39,13 +39,13 @@
     "@abap2ui5/linter": "^0.13.2",
     "@abap2ui5/linter-render": "^0.13.2",
     "@abap2ui5/node-runtime": "^1.152.0",
-    "@abaplint/cli": "^2.120.149",
+    "@abaplint/cli": "^2.120.154",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.66.0",
-    "@ui5/cli": "^4.0.73",
+    "@playwright/test": "^1.66.1",
+    "@ui5/cli": "^4.1.0",
     "eslint": "^10.17.0",
     "express": "^5.3.0",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2"
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }
