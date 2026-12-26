@@ -1,0 +1,4 @@
+Generated abap2UI5-addons/embed-ui5-control branch standard - provenance
+built from: abap2UI5-addons/embed-ui5-control@b05e3bfce5da807a697907442c230edacee8400d
+control:    @abap2ui5/embed-control@0.3.0 (packages/embed-control of that commit)
+BSP tools:  abap2UI5/abap2UI5@630600210548e9cda641283a808537e7adaadb70
